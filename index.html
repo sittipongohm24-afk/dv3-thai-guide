@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DV3 Guide ไทย - Dragon Village 3</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#home">
+      <div class="logo">DV3</div>
+      <div>
+        <h1>DV3 Guide ไทย</h1>
+        <p>ค้นหามังกร • สูตรผสม • รายละเอียดอ่านง่าย</p>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#dragons">มังกร</a>
+      <a href="#breeding">สูตรผสม</a>
+      <a href="#tier">Tier</a>
+      <a href="#import">ดึงข้อมูล</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="pill">เวอร์ชันไทย / Fan-made</span>
+        <h2>เว็บไกด์ Dragon Village 3 แบบภาษาไทย</h2>
+        <p>หน้าตาและการใช้งานเน้นแนวเดียวกับเว็บไกด์ DV3: ค้นหามังกรด้วยชื่อ รหัส ธาตุ วิธีได้รับ ดูรายละเอียด และเตรียมช่องสำหรับสูตรผสม/เส้นทางผสมย้อนหลัง</p>
+        <div class="quick-search">
+          <input id="globalSearch" placeholder="ค้นหามังกร เช่น Blue, Fire, Breeding, Epic..." />
+          <a class="btn primary" href="#dragons">ค้นหา</a>
+        </div>
+        <div class="stats-inline">
+          <span><b id="countAll">0</b> ตัว</span>
+          <span><b id="countWithImages">0</b> มีรูป</span>
+          <span><b id="countElements">0</b> ธาตุ</span>
+        </div>
+      </div>
+      <div class="home-card">
+        <h3>เมนูหลัก</h3>
+        <a href="#dragons">🐉 คลังมังกรทั้งหมด</a>
+        <a href="#breeding">🧬 ค้นหาสูตรผสม / ลูกที่ผสมได้</a>
+        <a href="#import">⬇️ ดึงข้อมูลจาก Wiki.gg</a>
+        <a href="#admin">✍️ เพิ่มคำแปล/ข้อมูลเอง</a>
+      </div>
+    </section>
+
+    <section id="dragons" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>คลังมังกร</h2>
+          <p>ค้นหาได้จากชื่อ รหัส ธาตุ ระดับ วิธีได้รับ หรือคำอธิบาย ระบบจะแปลคำหลักเป็นไทยให้อ่านง่าย</p>
+        </div>
+        <div class="view-toggle">
+          <button class="btn small active" data-view="card">การ์ด</button>
+          <button class="btn small" data-view="table">ตาราง</button>
+        </div>
+      </div>
+      <div class="filters guide-filters">
+        <input id="searchInput" placeholder="ค้นหาชื่อ/รหัส/ธาตุ/วิธีได้รับ..." />
+        <select id="elementFilter"><option value="">ทุกธาตุ</option></select>
+        <select id="rarityFilter"><option value="">ทุกระดับ</option></select>
+        <select id="obtainFilter"><option value="">ทุกวิธีได้รับ</option></select>
+        <select id="tierFilter"><option value="">ทุก Tier</option></select>
+      </div>
+      <div id="activeChips" class="chip-row"></div>
+      <div id="dragonGrid" class="dragon-grid"></div>
+      <div id="dragonTable" class="table-wrap hidden"></div>
+    </section>
+
+    <section id="detail" class="panel hidden">
+      <button class="btn" id="backBtn">← กลับ</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <section id="breeding" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>สูตรผสม / เส้นทางผสม</h2>
+          <p>ช่องนี้ทำไว้ให้เหมือนแอพไกด์: เลือกมังกรเป้าหมายแล้วดูสูตรพ่อแม่ และดูว่ามังกรตัวนี้นำไปผสมอะไรได้บ้าง</p>
+        </div>
+      </div>
+      <div class="breeding-tools">
+        <input id="breedingSearch" placeholder="พิมพ์ชื่อมังกรเป้าหมาย เช่น Blue Dragon" />
+        <button class="btn primary" id="findBreedingBtn">ค้นหาสูตร</button>
+      </div>
+      <div id="breedingResult" class="breeding-result note-box">เลือกมังกรเพื่อดูสูตรผสม ถ้าข้อมูลยังไม่มี ให้เพิ่มใน Admin ช่อง “สูตรผสม”</div>
+    </section>
+
+    <section id="tier" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Tier List</h2>
+          <p>Tier เป็นข้อมูลที่ต้องจัดเองจากประสบการณ์/คอมมูนิตี้ ไม่ควรดึงเป็นข้อเท็จจริงจาก Wiki โดยตรง</p>
+        </div>
+      </div>
+      <div id="tierList" class="tier-list"></div>
+    </section>
+
+    <section id="import" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>ดึงข้อมูล</h2>
+          <p>ใช้แหล่งข้อมูลสาธารณะจาก Dragon Village Series Wiki / wiki.gg และแสดงเครดิตแหล่งข้อมูลในหน้ารายละเอียด</p>
+        </div>
+      </div>
+      <div class="import-box">
+        <button class="btn primary" id="importWikiBtn">ดึงรายชื่อ + รายละเอียด + รูปภาพจาก Wiki.gg</button>
+        <button class="btn" id="loadSeedBtn">โหลดตัวอย่าง</button>
+        <button class="btn" id="exportJsonBtn">Export JSON</button>
+        <label class="btn file-btn">Import JSON <input type="file" id="importJsonFile" accept="application/json" /></label>
+        <button class="btn danger" id="resetData">ล้างข้อมูลในเครื่อง</button>
+      </div>
+      <div id="importStatus" class="status">พร้อมใช้งาน — แนะนำให้เปิดผ่าน Local Server เช่น python -m http.server 8000</div>
+      <details class="note-box"><summary>เรื่องรูปภาพและลิขสิทธิ์</summary><p>เว็บนี้ใช้ URL รูปจากแหล่งข้อมูล ไม่ได้ฝังไฟล์ภาพเกมลงในโปรเจกต์ ควรใส่เครดิตและลิงก์ต้นทางไว้เสมอ</p></details>
+    </section>
+
+    <section id="admin" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Admin เพิ่ม/แก้ข้อมูลไทย</h2>
+          <p>ใช้เติมคำแปล จุดเด่น สกิล สูตรผสม และทีมแนะนำ ข้อมูลจะเก็บใน LocalStorage ก่อน</p>
+        </div>
+      </div>
+      <form id="dragonForm" class="admin-form">
+        <input name="name" placeholder="ชื่อมังกร เช่น Blue Dragon" required />
+        <input name="code" placeholder="รหัส/Code ถ้ามี เช่น DV3-001" />
+        <input name="image" placeholder="URL รูปภาพ" />
+        <input name="elements" placeholder="ธาตุ เช่น Wind, Lightning" required />
+        <input name="rarity" placeholder="ระดับ เช่น Epic / Legendary" />
+        <input name="obtain" placeholder="วิธีได้รับ เช่น Breeding / Draw Shop / Raid" />
+        <input name="tier" placeholder="Tier เช่น SS, S, A, B" />
+        <textarea name="description" placeholder="คำอธิบายภาษาไทยแบบอ่านง่าย"></textarea>
+        <textarea name="skills" placeholder="สกิล/จุดเด่น คั่นด้วยบรรทัดใหม่"></textarea>
+        <textarea name="breeding" placeholder="สูตรผสม เช่น Fire Dragon + Wind Dragon = Blue Dragon\nหรือ Parent A + Parent B"></textarea>
+        <input name="source" placeholder="ลิงก์แหล่งข้อมูล" />
+        <button class="btn primary" type="submit">บันทึกข้อมูลมังกร</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Fan-made Thai guide. Dragon Village 3 และทรัพย์สินทางปัญญาที่เกี่ยวข้องเป็นของเจ้าของสิทธิ์เดิม</footer>
+  <script src="data/dv3.seed.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

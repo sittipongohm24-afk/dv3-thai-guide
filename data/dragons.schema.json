@@ -1,0 +1,19 @@
+{
+  "id": "blue-dragon-dv3",
+  "name": "Blue Dragon",
+  "elements": ["Wind", "Lightning"],
+  "rarity": "Epic",
+  "obtain": "Breeding",
+  "tier": "S",
+  "description": "คำอธิบายตัวละคร/มังกร",
+  "stats": {
+    "HP": "448 - 1114",
+    "Attack": "497 - 1245",
+    "Defense": "482 - 1207",
+    "Magic": "381 - 935",
+    "Resistance": "415 - 1207",
+    "Speed": "315 - 760"
+  },
+  "skills": ["Skill 1", "Skill 2", "Ultimate"],
+  "source": "https://dragonvillageseries.wiki.gg/wiki/Blue_Dragon_%28DV3%29"
+}
